@@ -2,7 +2,7 @@
 #' 
 #' Function \code{modelsearch()} runs exhaustive model building and selection
 #' for each vital rate needed to estimate a function-based MPM or IPM. It
-#' returns best-fit models for each vital rate, model table showing all models
+#' returns best-fit models for each vital rate, model tables showing all models
 #' tested, and model quality control data. The final output can be used as input
 #' in other functions within this package.
 #' 
@@ -363,7 +363,7 @@
 #' reproduction in occasion \emph{t}+1, given survival to and observation in
 #' that occasion of an individual that was immature in occasion \emph{t}. This
 #' model is technically not a model of reproduction probability for individuals
-#' that are immature, rather reproduction probability here is given for
+#' that are immature rather, reproduction probability here is given for
 #' individuals that are mature in occasion \emph{t}+1 but immature in occasion
 #' \emph{t}. Defaults to \code{1}.}
 #' \item{juv_maturity_model}{Best-fit model of the binomial probability of
@@ -398,7 +398,7 @@
 #' \item{qc}{Data frame with five variables: 1) Name of vital rate, 2) number
 #' of individuals used to model that vital rate, 3) number of individual
 #' transitions used to model that vital rate, 4) parameter distribution used to
-#' model the vital rats, and 5) accuracy of model, given as detailed in Notes
+#' model the vital rate, and 5) accuracy of model, given as detailed in Notes
 #' section.}
 #' \item{subdata}{An optional list of data frames, each of which is the data
 #' frame used to develop each model in the \code{lefkoMod} object, in order.}
@@ -424,12 +424,12 @@
 #' Including annual covariates is easy via the arguments \code{annucova},
 #' \code{annucovb}, and \code{annucovc} together with \code{test.annucova},
 #' \code{test.annucovb}, and \code{test.annucovc}. Rather than incorporate
-#' a nnual covariates into the dataset, the values corresponding to each year
+#' annual covariates into the dataset, the values corresponding to each year
 #' may be concatenated into a numeric vector, and then used in one of these
 #' three arguments. Function \code{modelsearch()} will then append the value
 #' associated with each year into the dataset, and proceed with model building.
-#' Two-way interactions can be explored with other main effects fixed variables
-#' by setting \code{interactions = TRUE}.
+#' Two-way interactions among fixed main-effect variables can be explored by
+#' setting \code{interactions = TRUE}.
 #' 
 #' Setting \code{suite = "cons"} prevents the inclusion of size and reproductive
 #' status as fixed, independent factors in modeling. However, it does not
@@ -487,7 +487,7 @@
 #' Accuracy of vital rate models is calculated differently depending on vital
 #' rate and assumed distribution. For all vital rates assuming a binomial
 #' distribution, including survival, observation status, reproductive status,
-#' and juvenile version of these, accuracy is calculated as the percent of
+#' and juvenile versions of these, accuracy is calculated as the percent of
 #' predicted responses equal to actual responses. In all other models, accuracy
 #' is actually assessed as a simple R-squared in which the observed response
 #' values per data subset are compared to the predicted response values
@@ -504,8 +504,8 @@
 #' \code{historical = TRUE} for the historical case.
 #' 
 #' This function handles generalized linear models (GLMs) under zero-inflated
-#' distributions using the \code{\link[pscl]{zeroinfl}()} function, and zero-
-#' truncated distributions using the \code{\link[VGAM]{vglm}()} function. Model
+#' distributions using the \code{\link[pscl]{zeroinfl}()} function, and
+#' zero-truncated distributions using the \code{\link[VGAM]{vglm}()} function. Model
 #' dredging may fail with these functions, leading to the global model being
 #' accepted as the best-fit model. However, model dredges of mixed models work
 #' for all distributions. We encourage the use of mixed models in all cases.
@@ -531,7 +531,7 @@
 #' these cases. Also, the \code{suite} setting can be set to either \code{age}
 #' or \code{cons}, as the results will be exactly the same.
 #' 
-#' Users wishing to test age, density, group, or individual covariates, must
+#' Users wishing to test age, density, group, or individual covariates must
 #' include \code{test.age = TRUE}, \code{test.density = TRUE},
 #' \code{test.group = TRUE}, or \code{test.indcova = TRUE} (or
 #' \code{test.indcovb = TRUE} or \code{test.indcovc = TRUE}, whichever is most
@@ -3178,7 +3178,7 @@ modelsearch <- function(data, stageframe = NULL, historical = TRUE,
     
     # Final output
     qcoutput <- cbind.data.frame(c("survival", "observation", "size", "sizeb", "sizec",
-        "reproduction", "fecundity", "juvenile_survival", "juvnile_observation",
+        "reproduction", "fecundity", "juvenile_survival", "juvenile_observation",
         "juvenile_size", "juvenile_sizeb", "juvenile_sizec", "juvenile_reproduction",
         "juvenile_maturity"),
       c(surv.ind, obs.ind, size.ind, sizeb.ind, sizec.ind, repst.ind, fec.ind, juvsurv.ind,
@@ -4645,7 +4645,7 @@ modelsearch <- function(data, stageframe = NULL, historical = TRUE,
 #' Accuracy of vital rate models is calculated differently depending on vital
 #' rate and assumed distribution. For all vital rates assuming a binomial
 #' distribution, including survival, observation status, reproductive status,
-#' and juvenile version of these, accuracy is calculated as the percent of
+#' and juvenile versions of these, accuracy is calculated as the percent of
 #' predicted responses equal to actual responses. In all other models, accuracy
 #' is assessed as a basic R\textsuperscript{2} in which the function predicts
 #' the expected value for each data point in the model subset according to the
@@ -5305,19 +5305,19 @@ summary.lefkoMod <- function(object, ...) {
 #' the appropriate linear model, and any vital rate model to be used should
 #' have its distribution set to \code{"binom"}, \code{"gaussian"},
 #' \code{"gamma"}, \code{"poisson"}, or \code{"negbin"}. Unused vital rates
-#' should be set to \code{"constant"}, and the first element of the correspoding
+#' should be set to \code{"constant"}, and the first element of the corresponding
 #' column in \code{vrm_frame} (corresponding to the y-intercept) should be set
 #' to the constant value to utilize (generally \code{1}). If no values are
 #' manually edited, then function-based MPM generator functions will not be able
 #' to generate valid MPMs.
 #' 
 #' Users should never change the labels or the order of terms in the data frames
-#' and vectors produced via this function, nor should they ever changes the
+#' and vectors produced via this function, nor should they ever change the
 #' names of core list elements in the \code{vrm_input} object. Doing so will
 #' result either in fatal errors or erroneous matrix calculations.
 #' 
 #' Using the \code{vrm_import()} approach to building function-based MPMs
-#' requires attention to the stageframe. Although no \code{hfv_data} object
+#' requires attention to the stageframe. Although no \code{hfvdata} object
 #' needs to be input, stages for which vital rates are to be estimated via
 #' models parameterized with coefficients provided via function
 #' \code{vrm_import()} should be marked as occurring within the dataset, while
@@ -5326,8 +5326,8 @@ summary.lefkoMod <- function(object, ...) {
 #' 
 #' Coefficients added to zero-inflation models can only be added to primary
 #' size, secondary size, tertiary size, fecundity, and the juvenile versions of
-#' primary, secondary, and tertiary size. Care must be taken to include zero-
-#' inflated coefficients only for variables without size-truncated
+#' primary, secondary, and tertiary size. Care must be taken to include
+#' zero-inflated coefficients only for variables without size-truncated
 #' distributions. Adding such terms will result in fatal errors during matrix
 #' creation.
 #' 

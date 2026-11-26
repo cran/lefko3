@@ -41,7 +41,7 @@ rlefko2(
 \item{data}{A vertical demographic data frame, with variables corresponding 
 to the naming conventions in functions \code{\link{verticalize3}()} and
 \code{\link{historicalize3}()}. Alternatively, a list of bootstrapped data of
-class \code{hfv_list}.}
+class \code{hfvlist}.}
 
 \item{stageframe}{A stageframe object that includes information on the size,
 observation status, propagule status, reproduction status, immaturity status,
@@ -59,7 +59,7 @@ all populations should have matrices estimated.}
 \item{patch}{A variable designating which patches or subpopulations will have
 matrices estimated. Should be set to specific patch names, or to \code{"all"}
 if matrices should be estimated for all patches. Defaults to \code{NA}, in
-which case patch designations are ignored..}
+which case patch designations are ignored.}
 
 \item{censor}{If \code{TRUE}, then data will be removed according to the
 variable set in \code{censorcol}, such that only data with censor values
@@ -168,7 +168,7 @@ information used in matrix calculation within the output list. Defaults to
 \code{FALSE}.}
 
 \item{initial_nan}{A single logical value indicating whether to initialize
-matrices was all elements set to \code{NaN}. Defaults to \code{FALSE}. Cannot
+matrices with all elements set to \code{NaN}. Defaults to \code{FALSE}. Cannot
 be used with sparse matrices.}
 
 \item{sparse_output}{A logical value indicating whether to output matrices
@@ -176,9 +176,9 @@ in sparse format. Defaults to \code{FALSE}, in which case all matrices are
 output in standard matrix format.}
 }
 \value{
-If the user inputs a standard \code{hfv_data} object in argument
+If the user inputs a standard \code{hfvdata} object in argument
 \code{data}, then this function will return an object of class
-\code{lefkoMat}. If the user inputs an object of class \code{hfv_list} in
+\code{lefkoMat}. If the user inputs an object of class \code{hfvlist} in
 argument \code{data}, then the output will be an object of class
 \code{lefkoMatList}, in which each element is an object of class
 \code{lefkoMat}.
@@ -198,7 +198,8 @@ output in the \code{matrix} class, or in the \code{dgCMatrix} class from the
 \item{hstages}{A data frame matrix showing the pairing of ahistorical stages
 used to create historical stage pairs. Set to NA for ahistorical matrices.}
 \item{agestages}{A data frame showing age-stage pairs. In this function, it
-is set to NA. Only used in output to function \code{aflefko2}().}
+is set to NA. Only used in output from functions \code{aflefko2}() and
+\code{arlefko2()}.}
 \item{ahstages}{A data frame detailing the characteristics of associated
 ahistorical stages, in the form of a modified stageframe that includes
 status as an entry stage through reproduction.}
@@ -219,7 +220,7 @@ population, patch, and occasion time associated with each matrix.
 }
 \section{Notes}{
 
-The default behavior of this function is to estimate fecundity with regards
+The default behavior of this function is to estimate fecundity with regard
 to transitions specified via associated fecundity multipliers in the
 \code{supplement}. If this field is left empty, then fecundity will be
 estimated at full for all transitions leading from reproductive stages to
@@ -228,7 +229,7 @@ immature and propagule stages.
 Users may at times wish to estimate MPMs using a dataset incorporating
 multiple patches or subpopulations. Should the aim of analysis be a general
 MPM that does not distinguish these patches or subpopulations, the
-\code{patchcol} variable should be left to \code{NA}, which is the default.
+\code{patchcol} variable should be left as \code{NA}, which is the default.
 Otherwise the variable identifying patch needs to be named.
 
 Input options including multiple variable names must be entered in the order

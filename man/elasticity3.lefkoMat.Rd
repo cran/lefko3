@@ -57,9 +57,9 @@ by the stage in occasions \emph{t} and \emph{t}+1 to produce
 historically-corrected elasticity matrices, which are equivalent in dimension
 to ahistorical elasticity matrices but reflect the effects of stage in
 occasion \emph{t}-1. The third element, \code{hstages}, is a data frame
-showing historical stage pairs (NULL if ahMPM used as input). The fourth
+showing historical stage pairs (NULL if an ahMPM is used as input). The fourth
 element, \code{agestages}, shows age-stage combinations in the order used in
-age-by-stage MPMs, if suppled. The fifth element, \code{ahstages}, is a data
+age-by-stage MPMs, if supplied. The fifth element, \code{ahstages}, is a data
 frame showing the order of ahistorical stages. The last 3 elements are the A,
 U, and F portions of the input.
 }

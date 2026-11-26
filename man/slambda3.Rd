@@ -15,7 +15,7 @@ slambda3(
 \arguments{
 \item{mpm}{A matrix projection model of class \code{lefkoMat}, a 
 bootstrapped MPM object of class \code{lefkoMatList}, or a simple list of
-full matrix projection matrices.}
+full projection matrices.}
 
 \item{times}{Number of occasions to iterate. Defaults to \code{10000}.}
 
@@ -46,16 +46,16 @@ A data frame with the following variables:
 \item{patch}{The identity of the patch.}
 \item{a}{Estimate of stochastic growth rate, estimated as the arithmetic
 mean of the log population growth rate across simulated occasions.}
-\item{var}{The estimated variance of a.}
-\item{sd}{The standard deviation of a.}
-\item{se}{The standard error of a.}
+\item{var}{The estimated variance of \eqn{a}.}
+\item{sd}{The standard deviation of \eqn{a}.}
+\item{se}{The standard error of \eqn{a}.}
 }
 \description{
-Function \code{slambda3()} estimates the stochastic population growth rate,
-\eqn{a}, defined as the long-term arithmetic mean of the log population 
-growth rate estimated per simulated occasion. This function can handle
-lefkoMat objects, lefkoMatList objects, and lists of full A matrices as
-input.
+Function \code{slambda3()} estimates the log stochastic population growth
+rate, \eqn{a}, defined as the long-term arithmetic mean of the log
+population growth rate estimated per simulated occasion. This function can
+handle lefkoMat objects, lefkoMatList objects, and lists of full A matrices
+as input.
 }
 \section{Notes}{
 

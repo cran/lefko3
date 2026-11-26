@@ -27,12 +27,12 @@ Not necessary if \code{Umats} and \code{Fmats} are both provided.}
 Not necessary if \code{Amats} and \code{Fmats} are both provided, or if
 \code{UFdecomp = TRUE} and \code{entrystage} is provided.}
 
-\item{Fmats}{Either a single \code{F} matrix, or a list of \code{U} matrices.
+\item{Fmats}{Either a single \code{F} matrix, or a list of \code{F} matrices.
 Not necessary if \code{Amats} and \code{Umats} are both provided, or if
 \code{UFdecomp = TRUE} and \code{entrystage} is provided.}
 
 \item{UFdecomp}{A logical value indicating whether U and F matrices should be
-inferred from A matrices and the given \code{entrystage}. Defaults to TRUE.}
+inferred from A matrices and the given \code{entrystage}. Defaults to \code{FALSE}.}
 
 \item{entrystage}{The stage or stages produced by reproductive individuals.
 Used to determine which transitions are reproductive for U-F decomposition.

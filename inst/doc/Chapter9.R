@@ -180,8 +180,8 @@ lines(lambda ~ year2, data = subset(lambda2, patch == 6), col = "gray", lty= 2, 
 lines(lambda ~ year2, data = subset(lambda2, patch == 7), col = "gray", lty= 2, lwd = 2)
 lines(lambda ~ year2, data = subset(lambda2, patch == 8), col = "gray", lty= 2, lwd = 2)
 lines(lambda ~ year2, data = subset(lambda2, patch == 9), col = "gray", lty= 2, lwd = 2)
-abline(a = lambda2m$lambda[1], b = 0, lty = 1, lwd = 4, col = "orangered")
-abline(a = sl2$expa[1], b = 0, lty = 1, lwd = 4, col = "darkred")
+abline(a = lambda2m$lambda[10], b = 0, lty = 1, lwd = 4, col = "orangered")
+abline(a = sl2$expa[10], b = 0, lty = 1, lwd = 4, col = "darkred")
 legend("topleft", c("det annual", "det mean", "stochastic"), lty = c(2, 1, 1),
   col = c("gray", "orangered", "darkred"), lwd = c(2, 4, 4), bty = "n")
 

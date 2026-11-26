@@ -1,3 +1,24 @@
+# lefko3 6.7.4 (2026-11-26)
+
+## USER VISIBLE CHANGES
+
+* Typos, grammatical errors, and inconsistencies fixed in all help files,
+  vignettes, and function definitions.
+  
+## BUG FIXES
+
+* Fixed issue with projection3() resetting some population vectors during
+  projection of historical and age-by-stage MPMs.
+  
+* Fixed creation of ahistorical elasticities from historical elasticities.
+  
+* Fixed ordering of elasticities and sensitivities by stageframe.
+  
+* Removed duplicated agestages element in some configurations of elasticity3()
+  output.
+  
+* Fixed inconsistent patch labeling in certain variants of matrix creation.
+
 # lefko3 6.7.3 (2026-04-24)
 
 ## NEW FEATURES
@@ -1547,7 +1568,7 @@
 ## BUG FIXES
 
 * Corrected parameterization of negative binomial distribution in function
-  modelsarch().
+  modelsearch().
 
 # lefko3 3.0.0 (2020-10-22)
 
